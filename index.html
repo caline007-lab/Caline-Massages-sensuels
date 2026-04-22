@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Caline massages sensuels- Avis</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f3f4;
+  margin: 0;
+}
+
+.header {
+  background: white;
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+}
+
+.stars span {
+  font-size: 28px;
+  cursor: pointer;
+  color: #ddd;
+}
+
+.stars span.active { color: #fbbc04; }
+
+button {
+  margin-top: 15px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  background: #1a73e8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.business {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  background: #1a73e8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  🔍 Recherche : Caline massages sensuels
+</div>
+
+<div class="container">
+  <div class="card">
+
+    <div class="business">
+      <div class="logo">C</div>
+      <div>
+        <h2 style="margin:0;">Caline aux mains d'or</h2>
+        <p style="margin:0;color:gray;">Massage bien-être • Ouvert</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <p>Donnez votre avis sue votre expérience ⭐</p>
+
+    <div class="stars" id="stars">
+      <span data="1">★</span>
+      <span data="2">★</span>
+      <span data="3">★</span>
+      <span data="4">★</span>
+      <span data="5">★</span>
+    </div>
+
+    <textarea id="comment" placeholder="Partagez votre expérience..." style="width:100%;margin-top:10px;padding:10px;"></textarea>
+
+    <button onclick="sendWhatsApp()">Publier l'avis</button>
+
+  </div>
+</div>
+
+<script>
+let rating = 0;
+
+document.querySelectorAll('#stars span').forEach(star => {
+  star.onclick = () => {
+    rating = star.getAttribute("data");
+    document.querySelectorAll('#stars span').forEach(s => s.classList.remove("active"));
+    star.classList.add("active");
+  };
+});
+
+function sendWhatsApp() {
+  let comment = document.getElementById("comment").value;
+
+  let message = "Avis pour Caline massages sensuels 💆‍♂️%0A";
+  message += "Note : " + rating + "⭐%0A";
+  message += "Commentaire : " + comment;
+
+  window.open("https://wa.me/+33645496487?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
